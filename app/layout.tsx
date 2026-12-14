@@ -72,6 +72,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "9-3ZqijXr6eEcq7LCfYgzPlpZ-xtoRsa0hwP1CBGwzM",
+  },
 };
 
 const organizationSchema = {
