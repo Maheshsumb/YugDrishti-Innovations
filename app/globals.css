@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #232526;
+  --muted-foreground: #525866;
+  --surface-muted: #f8fafc;
+  --border-subtle: #e2e8f0;
+  --brand-primary: #ee4900;
+  --brand-primary-hover: #d64000;
+  --brand-orange: #f55500;
+  --brand-amber: #fa8a10;
+  --brand-gold: #f7b522;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-primary-hover: var(--brand-primary-hover);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-gold: var(--brand-gold);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+@keyframes infinitySweep {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes raysFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.infinity-mask-sweep {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: infinitySweep 6.4s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+}
+
+.rays-mask-reveal {
+  opacity: 0;
+  animation: raysFadeIn 1.4s ease-out 5.6s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinity-mask-sweep {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .rays-mask-reveal {
+    animation: none;
+    opacity: 1;
+  }
+}
