@@ -17,6 +17,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(brandConfig.siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${brandConfig.legalName} — Software, Mobile Apps, Custom CRM & Automation Studio`,
     template: `%s | ${brandConfig.legalName}`,

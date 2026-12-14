@@ -11,7 +11,7 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"
           className="flex items-center rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#EE4900]"
@@ -22,9 +22,9 @@ export function Header() {
             <img
               src={brandConfig.assets.headerPng}
               alt={brandConfig.legalName}
-              width={180}
-              height={45}
-              className="h-10 w-auto sm:h-11 object-contain"
+              width={288}
+              height={72}
+              className="h-16 w-auto sm:h-[72px] object-contain"
             />
           </picture>
         </Link>

@@ -43,7 +43,7 @@ body {
 
 @keyframes infinitySweep {
   0% {
-    stroke-dashoffset: 100;
+    stroke-dashoffset: 1000;
   }
   100% {
     stroke-dashoffset: 0;
@@ -60,14 +60,16 @@ body {
 }
 
 .infinity-mask-sweep {
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: infinitySweep 6.4s cubic-bezier(0.35, 0, 0.25, 1) forwards;
+  stroke-dasharray: 1000 1000;
+  stroke-dashoffset: 1000;
+  will-change: stroke-dashoffset;
+  animation: infinitySweep 3.2s linear forwards;
 }
 
 .rays-mask-reveal {
   opacity: 0;
-  animation: raysFadeIn 1.4s ease-out 5.6s forwards;
+  will-change: opacity;
+  animation: raysFadeIn 0.9s ease-out 3.2s forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {

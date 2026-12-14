@@ -23,12 +23,12 @@
           letter-spacing="-2" fill="#232526">YugDr&#x0131;sht&#x0131;</text>
     <circle cx="848.2" cy="59.9" r="9.5" fill="#F8A319"/>
     <circle cx="1066.2" cy="59.9" r="9.5" fill="#F55300"/>
-    <text x="459.0" y="206"
-          font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="31"
-          letter-spacing="16" fill="#232526">INNOVATIONS</text>
-    <polygon points="850.0,190 1070.0,195 850.0,200" fill="url(#spearGrad)"/>
-      <text x="459.0" y="254"
-            font-family="'Plus Jakarta Sans', sans-serif" font-weight="400" font-size="25"
-            letter-spacing="0.5" fill="#2A2D2F">Solutions Built for What&#x2019;s Next.</text>
+    <text x="459.0" y="208"
+          font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="38"
+          letter-spacing="12.5" fill="#232526">INNOVATIONS</text>
+    <polygon points="855.0,189 1070.0,194 855.0,199" fill="url(#spearGrad)"/>
+      <text x="459.0" y="264"
+            font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="37"
+            letter-spacing="0.2" fill="#2A2D2F">Solutions Built for What&#x2019;s Next.</text>
   </g>
 </svg>

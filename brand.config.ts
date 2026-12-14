@@ -4,9 +4,9 @@ export const brandConfig = {
   tagline: "Solutions Built for What’s Next.",
   description:
     "YugDrishti Innovations is a Pune-based software, mobile app, web engineering, custom CRM, and workflow automation studio building scalable digital systems for modern enterprises.",
-  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://yugdrishti.in",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://innovations.yugdrishti.online",
   contact: {
-    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "maheshsumb.dev@gmail.com",
+    email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "info.innovations@yugdrishti.online",
     phone: "+91 89994 12872",
     phoneHref: "tel:+918999412872",
     whatsappHref: "https://wa.me/918999412872",

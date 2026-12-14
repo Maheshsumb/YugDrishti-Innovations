@@ -55,29 +55,47 @@ export function ContactSection() {
     setStatus("submitting");
     setFeedback("");
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
+    const externalEndpoint = process.env.NEXT_PUBLIC_CONTACT_ENDPOINT;
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || "Unable to submit inquiry.");
+    if (externalEndpoint) {
+      try {
+        const res = await fetch(externalEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(form),
+        });
+
+        if (!res.ok) {
+          throw new Error("Unable to submit inquiry.");
+        }
+
+        setStatus("success");
+        setFeedback(
+          `Thank you! Your project inquiry has been sent to ${brandConfig.contact.email}.`
+        );
+        setForm(initialForm);
+        return;
+      } catch {
+        setStatus("error");
+        setFeedback(
+          `Could not submit via form endpoint. Please email us directly at ${brandConfig.contact.email}.`
+        );
+        return;
       }
-
-      setStatus("success");
-      setFeedback(
-        "Thank you. Your project inquiry has been logged. You can also open your email client below for immediate dispatch."
-      );
-      setForm(initialForm);
-    } catch {
-      setStatus("error");
-      setFeedback(
-        `Could not reach the server. Please email us directly at ${brandConfig.contact.email}.`
-      );
     }
+
+    // Static export mode: open pre-filled email client directly without failing on a missing API server
+    const subject = `Project Inquiry: ${form.service || "Software Engineering"}`;
+    const body = `Name: ${form.name}\nEmail: ${form.email}\nPhone/WhatsApp: ${form.phone}\nService: ${form.service}\n\nProject Brief:\n${form.brief}`;
+    const directMailto = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    window.location.href = directMailto;
+    setStatus("success");
+    setFeedback(
+      `Your email client has been opened with your inquiry for ${brandConfig.contact.email}. You can also message us on WhatsApp at ${brandConfig.contact.phone}.`
+    );
   };
 
   const mailtoHref = `mailto:${brandConfig.contact.email}?subject=${encodeURIComponent(

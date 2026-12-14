@@ -6,7 +6,7 @@ import { HeroEmblem } from "@/components/HeroEmblem";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-white">
+    <section className="relative overflow-x-clip bg-gradient-to-b from-white via-white to-slate-50/50">
       {/* Subtle architectural grid background */}
       <div
         aria-hidden="true"
